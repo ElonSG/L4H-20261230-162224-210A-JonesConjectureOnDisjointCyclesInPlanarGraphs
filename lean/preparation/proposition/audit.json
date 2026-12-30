@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex type is included and both extrema are zero. Disconnected graphs also remain within the quantifiers.",
+      "clause": "domain",
+      "conclusion": "The same universally selected graph appears in the deletion and packing quantities; neither graph can change between them.",
+      "definitions": "SimpleGraph makes adjacency symmetric and irreflexive, while Fintype provides the finite vertex domain needed by both extrema.",
+      "dependencies": "The finite domain bounds each disjoint cycle family and permits deleting all vertices; no cardinal finiteness premise is omitted.",
+      "hypotheses": "The only substantive extra hypothesis is the existence of the plane drawing defined immediately above the target.",
+      "nonvacuity": "A triangle is a finite simple planar input with packing number one and deletion number one, so the domain contains cyclic examples.",
+      "quantifiers": "The universal binders range over every finite vertex type and every simple graph on it; no fixed order or degree bound occurs.",
+      "scope_and_credit": "This is the full graph domain in the Garden conjecture, jointly attributed to Kloks, Lee and Liu, rather than only the subcubic case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with no edges has an empty arc family. Reversing the parameter of one edge preserves the unordered endpoint requirement.",
+      "clause": "drawing",
+      "conclusion": "These conditions give a plane drawing: incident edges may meet at their common endpoint and nowhere else.",
+      "definitions": "Sym2.map matches the unordered endpoint pair. Injectivity is applied to each full arc and to the vertex-position function.",
+      "dependencies": "The continuous-map type supplies continuity on the closed unit interval; the open-interval restrictions distinguish interiors from endpoints.",
+      "hypotheses": "Every open arc interior avoids every vertex, and interiors for two distinct unordered edges avoid one another.",
+      "nonvacuity": "Draw a triangle with three distinct positions and its three straight segments. The drawing satisfies all separation conditions.",
+      "quantifiers": "One position function and one continuous arc per unordered edge must exist simultaneously for the chosen graph.",
+      "scope_and_credit": "The exact encoding matches the pinned Open Math Agents definition, credited to pyaf and to sntntHb for the planarity convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a forest the empty deletion set is feasible, hence the minimum is zero. On a triangle one deletion is necessary and sufficient.",
+      "clause": "deletion",
+      "conclusion": "The least feasible natural size is precisely the minimum feedback vertex number used in the source inequality.",
+      "definitions": "The induced graph is taken on the complement of the deleted vertex set, so both endpoints of each surviving edge remain.",
+      "dependencies": "The definition uses finite sets, induced subgraphs and IsAcyclic. It does not import the unfinished OMA conjecture as a premise.",
+      "hypotheses": "A feasible deletion set must leave an acyclic graph; the original graph need not be connected or have positive order.",
+      "nonvacuity": "Deleting the whole finite vertex set always works, so the size set is nonempty and its infimum is attained.",
+      "quantifiers": "The infimum ranges over all natural sizes of finite sets, with an existential deletion set for each feasible size.",
+      "scope_and_credit": "This realizes the opening paragraph of the Garden post and the separately credited pinned feedbackVertexNumber definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family witnesses size zero. A forest has no positive packing, and a single triangle has maximum packing one.",
+      "clause": "packing",
+      "conclusion": "The natural supremum therefore equals the largest possible number of vertex-disjoint cycles in the selected graph.",
+      "definitions": "Each family member is a closed walk satisfying IsCycle, which rules out the empty walk and repeated internal vertices.",
+      "dependencies": "Only the walk cycle predicate, walk support and the natural supremum are used; pairwise edge-disjointness is not substituted.",
+      "hypotheses": "Finiteness of the ambient vertex type bounds the number of mutually disjoint nonempty cycle supports.",
+      "nonvacuity": "The set of achievable sizes is nonempty and bounded, so this supremum does not use the default for an unbounded set.",
+      "quantifiers": "A family is indexed by Fin k for each natural k; distinct indices must have vertex-disjoint supports.",
+      "scope_and_credit": "This matches the opening packing definition and the pinned OMA helper. The result concerns vertex-disjoint cycles as credited.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Forests give zero at most zero; a triangle gives one at most two; the smallest wheel gives equality two equals twice one.",
+      "clause": "factor",
+      "conclusion": "The conclusion requires the deletion number to be at most twice the packing number, in the same direction as the Garden formula.",
+      "definitions": "Both sides use the independently checked extrema for the same graph, and multiplication by two is natural multiplication.",
+      "dependencies": "Neither Bonamy’s degree-restricted theorem nor McBee’s bounded-packing results are assumed to prove this full target.",
+      "hypotheses": "There is no connectivity, maximum-degree or fixed packing-number condition that could weaken the full conjecture.",
+      "nonvacuity": "Planar graphs with cycles occur, so the implication does not discharge every interesting input through a false hypothesis.",
+      "quantifiers": "For every graph satisfying the preceding planar hypothesis, a single natural-number inequality is required.",
+      "scope_and_credit": "The conjecture remains a separate target from its known special cases. Joint proposal credit and the partial-result references are accurate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1df33dbd47f0ed62830509fe3f9006e0706b591cff399199e8a2beff8a932718",
+  "repository": "lean4human/L4H-20261230-162224-210A-JonesConjectureOnDisjointCyclesInPlanarGraphs",
+  "reviewer_operation": "site-review-XFj8Rit5L5votuupiTSOZrBOUCfWFxBtAXnGHUt23FM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses cover the full finite simple graph quantifiers, the exact topological plane drawing, both extrema and the factor-two inequality. The complete assigned manuscript, exact Lean bytes, bilingual assumptions and statement, source credit and every citation field were compared with the Garden original and the cited partial-result passages. Forests, the empty graph, a triangle and the smallest wheel check nonvacuity and boundaries. Compilation is not claimed.",
+  "source_digest": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6",
+  "target_id": "proposition"
+}
