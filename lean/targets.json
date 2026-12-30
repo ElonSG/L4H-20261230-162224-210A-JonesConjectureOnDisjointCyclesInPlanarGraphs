@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "077bc5b51b157156cece1778c8d81e502a9a82b26d3e50936b81055043128c5e",
-      "source": {
-        "revision": "bdc323761a6cb0c98010453ee0ff57d3f6323de0",
-        "path": "README.md",
-        "sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6",
-        "authors": [
-          "Ton Kloks",
-          "Chuan-Min Lee",
-          "Jiping Liu"
-        ],
-        "locator": "Open Problem Garden 638, Conjecture",
-        "prior_credit": "Ton Kloks, Chuan-Min Lee and Jiping Liu proposed the conjecture in 2002. Bonamy and coauthors proved the subcubic case. Jon McBee reports the case of two disjoint cycles in a 2026 preprint. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple undirected planar graph. Let $cp(G)$ be the maximum number of pairwise vertex-disjoint cycles in $G$ and $cc(G)$ the minimum number of vertices whose deletion leaves a forest. Must $cc(G)\\le 2cp(G)$?",
@@ -37,7 +23,45 @@
           "title": "平面图中顶点不交圈的 Jones 猜想",
           "value": "一组顶点不交的圈给出了使图无圈所需删除的顶点数的下界。猜想问，对平面图而言，最大的一组圈给出的下界乘以二是否就足够。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both parameters vanish on forests and on the empty graph. Cycles may share vertices only if they are not in the same packing. No degree or connectivity hypothesis is imposed.",
+        "correspondence": {
+          "conclusion": "The feedback vertex number is at most twice the cycle packing number.",
+          "correspondence": "Every packing is bounded by the finite vertex count and the empty packing exists. The supremum is thus a maximum. Deleting all vertices is feasible, so the infimum of the deletion sizes is attained. Acyclicity of the induced complement means every original cycle meets the deleted set.",
+          "definitions": "IsPlanar supplies distinct vertex positions and injective continuous arcs with the prescribed unordered endpoints. HasCyclePacking indexes simple cycles by a finite type and compares their vertex supports pairwise.",
+          "hypotheses": "The graph is finite, simple and undirected. A plane drawing assigns distinct points to the vertices and simple arcs to the edges. Arc interiors avoid all vertices and one another. Cycles are simple. Deleting a set of vertices keeps exactly the induced graph on the remaining vertices. Disconnected graphs and the empty graph are allowed.",
+          "reviewer": "site-review-XFj8Rit5L5votuupiTSOZrBOUCfWFxBtAXnGHUt23FM",
+          "scope": "The assertion is uniform over all planar graphs and compares the two extrema for the same graph.",
+          "source_statement": "Let $G$ be a finite simple undirected planar graph. Let $cp(G)$ be the maximum number of pairwise vertex-disjoint cycles in $G$ and $cc(G)$ the minimum number of vertices whose deletion leaves a forest. Must $cc(G)\\le 2cp(G)$?"
+        },
+        "dependencies": "Mathlib simple graphs, induced subgraphs, walks and acyclicity, finite sets, extrema on the natural numbers, continuous maps from the closed unit interval into the real plane.",
+        "domains": "All finite simple undirected graphs admitting a crossing-free plane drawing.",
+        "evidence": {
+          "audit_sha256": "4e3a6ac9e824839a70d4a032e17f994e71db099967fdba7ae0d15ca437186d9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1df33dbd47f0ed62830509fe3f9006e0706b591cff399199e8a2beff8a932718"
+        },
+        "nonvacuity": "A triangle admits a plane drawing and contains one cycle. One vertex deletion breaks it.",
+        "preparer": "site-publication-bdc323761a6cb0c98010453ee0ff57d3f6323de0",
+        "reviewer": "site-review-XFj8Rit5L5votuupiTSOZrBOUCfWFxBtAXnGHUt23FM",
+        "source_sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6",
+        "target_digest": "077bc5b51b157156cece1778c8d81e502a9a82b26d3e50936b81055043128c5e"
+      },
+      "source": {
+        "authors": [
+          "Ton Kloks",
+          "Chuan-Min Lee",
+          "Jiping Liu"
+        ],
+        "locator": "Open Problem Garden 638, Conjecture",
+        "path": "README.md",
+        "prior_credit": "Ton Kloks, Chuan-Min Lee and Jiping Liu proposed the conjecture in 2002. Bonamy and coauthors proved the subcubic case. Jon McBee reports the case of two disjoint cycles in a 2026 preprint. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+        "revision": "bdc323761a6cb0c98010453ee0ff57d3f6323de0",
+        "sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6"
+      },
+      "state": "ready",
+      "target_digest": "077bc5b51b157156cece1778c8d81e502a9a82b26d3e50936b81055043128c5e"
     }
   }
 }

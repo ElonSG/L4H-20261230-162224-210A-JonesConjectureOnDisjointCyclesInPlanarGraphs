@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every planar graph",
+      "id": "domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "planar graph",
+      "id": "drawing",
+      "lean_fragment": "IsPlanar G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cc(G)",
+      "id": "deletion",
+      "lean_fragment": "sInf {k | ∃ X : Finset V, X.card = k ∧ (G.induce ((X : Set V)ᶜ)).IsAcyclic}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cp(G)",
+      "id": "packing",
+      "lean_fragment": "sSup {k | HasCyclePacking G k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cc(G)\\leq 2cp(G)",
+      "id": "factor",
+      "lean_fragment": "feedbackVertexNumber G ≤ 2 * cyclePackingNumber G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bdc323761a6cb0c98010453ee0ff57d3f6323de0",
+  "reading": {
+    "en": {
+      "contribution": "A packing gives a lower bound on how many vertices must be removed to destroy all cycles. The conjecture asks whether twice that lower bound always suffices on planar graphs.",
+      "credit": "Ton Kloks, Chuan-Min Lee and Jiping Liu proposed the conjecture in 2002. Bonamy and coauthors proved the subcubic case. Jon McBee reports the case of two disjoint cycles in a 2026 preprint. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+      "motivation": "A set hitting every cycle must hit each of a collection of disjoint cycles. How close is this necessary count to the minimum size of such a set?",
+      "statement": "Let $G$ be a finite simple undirected planar graph. Let $cp(G)$ be the maximum number of pairwise vertex-disjoint cycles in $G$ and $cc(G)$ the minimum number of vertices whose deletion leaves a forest. Must $cc(G)\\le 2cp(G)$?",
+      "title": "Jones’ conjecture on disjoint cycles in planar graphs"
+    },
+    "zh": {
+      "contribution": "一组顶点不交的圈给出了使图无圈所需删除的顶点数的下界。猜想问，对平面图而言，最大的一组圈给出的下界乘以二是否就足够。",
+      "credit": "Ton Kloks、Chuan-Min Lee 和 Jiping Liu 于 2002 年共同提出该猜想。Bonamy 等人证明了最大度至多三的情形。Jon McBee 在 2026 年的预印本中报告了圈打包数为二的结果。平面性采用标准的平面绘图约定。Lean 定义参考 Open Math Agents 中 @pyaf 的代码，其中 IsPlanar 的编码来自 @sntntHb。",
+      "motivation": "要破坏所有圈，就必须碰到一组顶点不交圈中的每一个圈。这个必要的删除数和实际最小删除数能相差多少？",
+      "statement": "设 $G$ 是有限简单无向平面图。令 $cp(G)$ 为其中两两顶点不交的圈的最大个数，$cc(G)$ 为使剩余图成为森林所需删除的最少顶点数。是否总有 $cc(G)\\le 2cp(G)$？",
+      "title": "平面图中顶点不交圈的 Jones 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261230-162224-210A-JonesConjectureOnDisjointCyclesInPlanarGraphs",
+  "review_scope": {
+    "boundary_cases": "Both parameters vanish on forests and on the empty graph. Cycles may share vertices only if they are not in the same packing. No degree or connectivity hypothesis is imposed.",
+    "correspondence": {
+      "conclusion": "The feedback vertex number is at most twice the cycle packing number.",
+      "correspondence": "Every packing is bounded by the finite vertex count and the empty packing exists. The supremum is thus a maximum. Deleting all vertices is feasible, so the infimum of the deletion sizes is attained. Acyclicity of the induced complement means every original cycle meets the deleted set.",
+      "definitions": "IsPlanar supplies distinct vertex positions and injective continuous arcs with the prescribed unordered endpoints. HasCyclePacking indexes simple cycles by a finite type and compares their vertex supports pairwise.",
+      "hypotheses": "The graph is finite, simple and undirected. A plane drawing assigns distinct points to the vertices and simple arcs to the edges. Arc interiors avoid all vertices and one another. Cycles are simple. Deleting a set of vertices keeps exactly the induced graph on the remaining vertices. Disconnected graphs and the empty graph are allowed.",
+      "reviewer": "site-review-XFj8Rit5L5votuupiTSOZrBOUCfWFxBtAXnGHUt23FM",
+      "scope": "The assertion is uniform over all planar graphs and compares the two extrema for the same graph.",
+      "source_statement": "Let $G$ be a finite simple undirected planar graph. Let $cp(G)$ be the maximum number of pairwise vertex-disjoint cycles in $G$ and $cc(G)$ the minimum number of vertices whose deletion leaves a forest. Must $cc(G)\\le 2cp(G)$?"
+    },
+    "dependencies": "Mathlib simple graphs, induced subgraphs, walks and acyclicity, finite sets, extrema on the natural numbers, continuous maps from the closed unit interval into the real plane.",
+    "domains": "All finite simple undirected graphs admitting a crossing-free plane drawing.",
+    "nonvacuity": "A triangle admits a plane drawing and contains one cycle. One vertex deletion breaks it.",
+    "preparer": "site-publication-bdc323761a6cb0c98010453ee0ff57d3f6323de0",
+    "reviewer": "site-review-XFj8Rit5L5votuupiTSOZrBOUCfWFxBtAXnGHUt23FM",
+    "source_sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6",
+    "target_digest": "077bc5b51b157156cece1778c8d81e502a9a82b26d3e50936b81055043128c5e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ton Kloks",
+      "Chuan-Min Lee",
+      "Jiping Liu"
+    ],
+    "locator": "Open Problem Garden 638, Conjecture",
+    "path": "README.md",
+    "prior_credit": "Ton Kloks, Chuan-Min Lee and Jiping Liu proposed the conjecture in 2002. Bonamy and coauthors proved the subcubic case. Jon McBee reports the case of two disjoint cycles in a 2026 preprint. Planarity uses the standard plane drawing convention. The Lean definitions follow @pyaf in Open Math Agents, with the IsPlanar encoding by @sntntHb.",
+    "revision": "bdc323761a6cb0c98010453ee0ff57d3f6323de0",
+    "sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6"
+  },
+  "source_digest": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6",
+  "sources": {
+    "README.md": {
+      "sha256": "546ad8cdad4638e939407829d0fc5a9bcc8632f33f450e89cd8b301b11b47ce6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Topology.UnitInterval\nimport Mathlib.Topology.ContinuousMap.Basic\n\n-- Definitions adapted from @pyaf, Open Math Agents, statements/opg-jones-conjecture.lean\ndef IsPlanar {V : Type} (G : SimpleGraph V) : Prop :=\n  ∃ (pos : V → ℝ × ℝ) (arc : G.edgeSet → C(unitInterval, ℝ × ℝ)),\n    Function.Injective pos ∧\n    (∀ e, Function.Injective (arc e)) ∧\n    (∀ e, Sym2.map pos e.1 = s(arc e 0, arc e 1)) ∧\n    (∀ e (t : unitInterval), (t : ℝ) ∈ Set.Ioo 0 1 → ∀ v, arc e t ≠ pos v) ∧\n    (∀ e f, e ≠ f → ∀ s t : unitInterval, (s : ℝ) ∈ Set.Ioo 0 1 → (t : ℝ) ∈ Set.Ioo 0 1 →\n      arc e s ≠ arc f t)\n\ndef HasCyclePacking {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ c : Fin k → Σ v : V, G.Walk v v,\n    (∀ i, (c i).2.IsCycle) ∧\n    ∀ i j, i ≠ j → ∀ v, v ∈ (c i).2.support → v ∉ (c j).2.support\n\nnoncomputable def cyclePackingNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sSup {k | HasCyclePacking G k}\n\nnoncomputable def feedbackVertexNumber {V : Type} (G : SimpleGraph V) : ℕ :=\n  sInf {k | ∃ X : Finset V, X.card = k ∧ (G.induce ((X : Set V)ᶜ)).IsAcyclic}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n    IsPlanar G → feedbackVertexNumber G ≤ 2 * cyclePackingNumber G\n",
+    "state": "preparing",
+    "target_digest": "077bc5b51b157156cece1778c8d81e502a9a82b26d3e50936b81055043128c5e"
+  },
+  "target_id": "proposition"
+}
